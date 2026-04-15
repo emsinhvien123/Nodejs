@@ -1,6 +1,8 @@
 const express = require("express");
 const viewEngine = require("./config/viewEngine");
 const initWebRoutes = require("./route/web");
+const connectDB = require("./config/connectDB");
+
 const { config } = require("dotenv");
 require('dotenv').config();
 
@@ -14,6 +16,8 @@ app.use(express.urlencoded({ extended: true }))
 
 viewEngine(app);
 initWebRoutes(app);
+
+connectDB();
 
 let port = process.env.PORT || 7878;
 app.listen(port, () => {
